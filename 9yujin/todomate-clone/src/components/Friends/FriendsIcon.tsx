@@ -1,21 +1,53 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import { IFriend } from '../../interfaces/IFriend';
 
-const FriendsIcon = ({ friend }: { friend: IFriend }) => {
-  const { userId, name, profileImage } = friend;
+interface FriendsIconProps {
+  friend: IFriend;
+  selected: boolean;
+}
+
+const FriendsIcon = ({ friend, selected }: FriendsIconProps) => {
   return (
     <FriendsIconWrapper>
-      <ProfileImage image={profileImage} />
-      <p>{name}</p>
+      <ProfileImage friend={friend} selected={selected} />
+      <p>{friend.name}</p>
     </FriendsIconWrapper>
   );
 };
 
-const ProfileImage = ({ image }: { image: string }) => {
-  return <ProfileImageWrapper></ProfileImageWrapper>;
-};
-
 export default FriendsIcon;
+
+const getImageStyle = (friend: IFriend) => {
+  switch (friend.profileImage.length) {
+    case 0:
+      return css`
+        ::after {
+          content: '${friend.name[0]}';
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate3d(-50%, -50%, 0);
+          font-weight: 500;
+        }
+      `;
+    case 2:
+      return css`
+        ::after {
+          content: '${friend.profileImage}';
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate3d(-50%, -50%, 0);
+          font-size: 14px;
+        }
+      `;
+    default:
+      return css`
+        background-image: url(${friend.profileImage});
+        background-size: contain;
+      `;
+  }
+};
 
 const FriendsIconWrapper = styled.div`
   width: 40px;
@@ -31,9 +63,13 @@ const FriendsIconWrapper = styled.div`
   }
 `;
 
-const ProfileImageWrapper = styled.div`
+const ProfileImage = styled.div<{ friend: IFriend; selected: boolean }>`
+  position: relative;
   width: 40px;
   height: 40px;
   border-radius: 50px;
   background-color: ${({ theme }) => theme.palette.mono.gray_f5};
+  ${({ friend }) => getImageStyle(friend)}
+  border: ${({ selected, theme }) =>
+    selected && `2px solid ${theme.palette.mono.gray_44}`}
 `;

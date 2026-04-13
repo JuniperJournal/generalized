@@ -7,11 +7,17 @@ const Friends = () => {
   const friends = useRecoilValue(friendsState);
   return (
     <Wrapper>
-      <FriendsIcon friend={friends[0]} />
+      <FriendsIcon friend={friends[0]} selected={true} />
       <FriendsList>
         {friends.map(
           (friend, index) =>
-            index !== 0 && <FriendsIcon friend={friend} key={friend.userId} />,
+            index !== 0 && (
+              <FriendsIcon
+                friend={friend}
+                selected={false}
+                key={friend.userId}
+              />
+            ),
         )}
       </FriendsList>
     </Wrapper>
